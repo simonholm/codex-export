@@ -191,7 +191,6 @@ pub(crate) enum KeymapCaptureMode {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum TranscriptExportDestination {
-    Clipboard,
     File(PathBuf),
 }
 
@@ -316,9 +315,6 @@ pub(crate) enum AppEvent {
         cursor: String,
         result: Result<ThreadItemsListResponse, String>,
     },
-
-    /// Open the filename prompt for an on-demand Markdown transcript export.
-    OpenTranscriptExportFilePrompt,
 
     /// Export all current-thread history to the selected destination.
     ExportTranscript {

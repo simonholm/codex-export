@@ -415,7 +415,11 @@ impl ChatWidget {
                 self.show_copy_picker();
             }
             SlashCommand::Export => {
-                self.show_transcript_export_popup();
+                self.app_event_tx.send(AppEvent::ExportTranscript {
+                    destination: crate::app_event::TranscriptExportDestination::File(
+                        self.default_transcript_export_path(),
+                    ),
+                });
             }
             SlashCommand::Raw => {
                 let enabled = self.toggle_raw_output_mode_and_notify();
@@ -708,7 +712,13 @@ impl ChatWidget {
         } = prepared;
         let trimmed = args.trim();
         match cmd {
-            SlashCommand::Export if trimmed.is_empty() => self.show_transcript_export_popup(),
+            SlashCommand::Export if trimmed.is_empty() => {
+                self.app_event_tx.send(AppEvent::ExportTranscript {
+                    destination: crate::app_event::TranscriptExportDestination::File(
+                        self.default_transcript_export_path(),
+                    ),
+                });
+            }
             SlashCommand::Export => {
                 self.set_queue_autosend_suppressed(/*suppressed*/ true);
                 self.app_event_tx.send(AppEvent::ExportTranscript {

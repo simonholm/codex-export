@@ -53,9 +53,6 @@ impl App {
         .await?;
         let markdown = render_markdown_transcript(&cells)?;
         match destination {
-            TranscriptExportDestination::Clipboard => {
-                self.chat_widget.copy_transcript_to_clipboard(&markdown);
-            }
             TranscriptExportDestination::File(path) => {
                 let cwd = if self.app_server_target.uses_remote_workspace() {
                     self.launch_cwd.as_path()
